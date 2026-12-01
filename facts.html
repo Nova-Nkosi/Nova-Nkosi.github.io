@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#DidYouKnow &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .fact-card {
+            background: var(--surface-white);
+            border-left: 4px solid var(--accent-indigo);
+            padding: 32px;
+            margin-bottom: 24px;
+            border-radius: 0 16px 16px 0;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+        .fact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .fact-card p {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+        }
+        .post-box {
+            background: var(--surface-white);
+            border: 1px solid rgba(30, 58, 47, 0.15);
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 48px;
+            box-shadow: var(--shadow-soft);
+        }
+        #loading { text-align: center; padding: 40px; font-style: italic; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html" class="active">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">The Bulletin Board</p>
+        <h1>#DidYouKnow</h1>
+        <p class="lead" style="margin: 16px auto 0;">Random facts, weird trivia, and things we just learned.</p>
+    </header>
+    <main>
+        <section style="border-top: none;">
+            <div class="wrap">
+                <div id="loading">Loading facts...</div>
+                <div id="facts-area" style="display: none;">
+                    <div class="post-box">
+                        <label for="new-fact">Drop a random fact</label>
+                        <textarea id="new-fact" placeholder="e.g. Honey never spoils..." style="margin-bottom: 16px;"></textarea>
+                        <button type="button" id="submit-btn">Post Fact</button>
+                    </div>
+                    <div id="list-area"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+    <script src="assets/nav.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        var supabaseUrl = 'https://yssyfxwvcdmqlulqsiem.supabase.co';
+        var supabaseKey = 'sb_publishable_vEBQ5ObCGj5yotPFao4CXw_mqnQyVSf';
+        var client = window.supabase.createClient(supabaseUrl, supabaseKey);
+        async function loadFacts() {
+            var { data, error } = await client.from('facts').select('*').order('created_at', { ascending: false });
+            var list = document.getElementById('list-area');
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('facts-area').style.display = 'block';
+            if (error) {
+                list.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>';
+                return;
+            }
+            if (data.length === 0) {
+                list.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No facts yet. Be the first to teach us something.</p>';
+                return;
+            }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) {
+                var item = data[i];
+                htmlString += '<div class="fact-card"><p>' + item.content + '</p></div>';
+            }
+            list.innerHTML = htmlString;
+        }
+        document.getElementById('submit-btn').addEventListener('click', async () => {
+            var text = document.getElementById('new-fact').value;
+            if (!text) return;
+            var btn = document.getElementById('submit-btn');
+            btn.textContent = 'Posting...';
+            var { error } = await client.from('facts').insert([{ content: text }]);
+            if (error) {
+                alert("Error posting: " + error.message);
+                btn.textContent = 'Post Fact';
+            } else {
+                document.getElementById('new-fact').value = '';
+                btn.textContent = 'Post Fact';
+                loadFacts();
+            }
+        });
+        loadFacts();
+    </script>
+</body>
+</html>
