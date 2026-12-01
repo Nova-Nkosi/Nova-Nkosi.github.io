@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Diary &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        #loading { text-align: center; padding: 40px; font-style: italic; color: var(--text-muted); }
+        #confessions-area { display: none; }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .confession-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .confession-card { background: var(--surface-white); border-left: 4px solid var(--accent-indigo); padding: 32px; margin-bottom: 24px; border-radius: 0 16px 16px 0; box-shadow: var(--shadow-soft); transition: all 0.4s ease; }
+        .confession-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+        .confession-date { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 16px; }
+        .confession-card p { font-size: 1.1rem; color: var(--text-main); line-height: 1.7; }
+        .post-box { background: var(--surface-white); border: 1px solid rgba(30, 58, 47, 0.15); padding: 32px; border-radius: 16px; margin-bottom: 48px; box-shadow: var(--shadow-soft); }
+        #logout-btn { background: transparent; border: 1px solid rgba(30, 58, 47, 0.2); color: var(--text-muted); padding: 10px 20px; border-radius: 20px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
+        #logout-btn:hover { border-color: var(--accent-indigo); color: var(--accent-indigo); }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html" class="active">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">Private Area</p>
+        <h1>The Diary</h1>
+        <p class="lead" style="margin: 16px auto 0;">Anonymous thoughts, confessions, and secrets.</p>
+    </header>
+    <main>
+        <div class="wrap">
+            <div id="loading">Checking your ID...</div>
+            <div id="confessions-area">
+                <div class="confession-header">
+                    <h2 style="margin: 0; font-size: 1.6rem; color: var(--text-main); font-family: var(--font-heading);">Recent Entries</h2>
+                    <button id="logout-btn">Log out</button>
+                </div>
+                <div class="post-box">
+                    <label for="new-confession">Drop a secret (Anonymous)</label>
+                    <textarea id="new-confession" placeholder="What's on your mind?..." style="margin-bottom: 20px;"></textarea>
+                    <button type="button" id="submit-btn">Post Confession</button>
+                </div>
+                <div id="list-area"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+    <script src="assets/nav.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        var supabaseUrl = 'https://yssyfxwvcdmqlulqsiem.supabase.co';
+        var supabaseKey = 'sb_publishable_vEBQ5ObCGj5yotPFao4CXw_mqnQyVSf';
+        var client = window.supabase.createClient(supabaseUrl, supabaseKey);
+        async function checkUser() {
+            try {
+                var { data, error } = await client.auth.getUser();
+                if (error || !data.user) { window.location.href = 'login.html'; } else {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('confessions-area').style.display = 'block';
+                    loadConfessions();
+                }
+            } catch (err) { document.getElementById('loading').innerHTML = '<span style="color: #D32F2F;">Error: ' + err.message + '</span>'; }
+        }
+        async function loadConfessions() {
+            var { data, error } = await client.from('confessions').select('*').order('created_at', { ascending: false });
+            var list = document.getElementById('list-area');
+            if (error) { list.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>'; return; }
+            if (data.length === 0) { list.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No secrets yet. Be the first.</p>'; return; }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) {
+                var item = data[i];
+                var dateStr = new Date(item.created_at).toLocaleDateString();
+                htmlString += '<div class="confession-card animate-in"><div class="confession-date">' + dateStr + '</div><p>' + item.content + '</p></div>';
+            }
+            list.innerHTML = htmlString;
+        }
+        document.getElementById('submit-btn').addEventListener('click', async () => {
+            var text = document.getElementById('new-confession').value;
+            if (!text) return;
+            playSizzle();
+            var btn = document.getElementById('submit-btn');
+            btn.textContent = 'Posting...';
+            var userResponse = await client.auth.getUser();
+            if (!userResponse.data.user) { alert("You got logged out."); window.location.href = 'login.html'; return; }
+            var { error } = await client.from('confessions').insert([{ content: text, user_id: userResponse.data.user.id }]);
+            if (error) { alert("Error posting: " + error.message); btn.textContent = 'Post Confession'; } else {
+                document.getElementById('new-confession').value = '';
+                btn.textContent = 'Post Confession';
+                loadConfessions();
+            }
+        });
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await client.auth.signOut();
+            window.location.href = 'login.html';
+        });
+        function playSizzle() {
+            try {
+                var AudioContext = window.AudioContext || window.webkitAudioContext;
+                var ctx = new AudioContext();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+                osc.start(); osc.stop(ctx.currentTime + 0.1);
+            } catch(e) {}
+        }
+        checkUser();
+    </script>
+</body>
+</html>
