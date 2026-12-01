@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Booth &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .polaroid {
+            background: #fff;
+            padding: 16px 16px 24px 16px;
+            box-shadow: 0 4px 15px rgba(45, 27, 54, 0.08);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: rotate(-1deg);
+        }
+        .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+        .polaroid:nth-child(3n) { transform: rotate(-2deg); }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: var(--shadow-glow);
+            z-index: 10;
+            position: relative;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: 16px;
+            background: #eee;
+        }
+        .polaroid-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--text-main);
+            text-align: center;
+            font-weight: 600;
+        }
+        .upload-box {
+            background: var(--surface-white);
+            border: 1px dashed rgba(30, 58, 47, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 48px;
+            text-align: center;
+        }
+        #loading-memories { text-align: center; padding: 40px; font-style: italic; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html" class="active">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">The Living Room</p>
+        <h1>Photo Booth</h1>
+        <p class="lead" style="margin: 16px auto 0;">Polaroids from the table.</p>
+    </header>
+    <main>
+        <section style="border-top: none;">
+            <div class="wrap">
+                <div id="loading-memories">Loading memories...</div>
+                <div class="polaroid-grid" id="memory-grid"></div>
+                <div class="upload-box" id="upload-box" style="display: none;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 8px;">Pin a new memory</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">You must be logged into the Loyalty Club to post.</p>
+                    <label style="text-align: left;">Caption (e.g., "That time in Durban")</label>
+                    <input type="text" id="memory-title" placeholder="What's the story?">
+                    <label style="text-align: left;">Choose Image</label>
+                    <input type="file" id="memory-image" accept="image/*" style="background: transparent; border: none; padding-left: 0; margin-bottom: 24px;">
+                    <button type="button" id="upload-btn">Pin to the Wall</button>
+                    <p id="upload-msg" style="margin-top: 16px; font-size: 0.9rem; color: var(--accent-forest); font-weight: bold;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+    <script src="assets/nav.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        var supabaseUrl = 'https://yssyfxwvcdmqlulqsiem.supabase.co';
+        var supabaseKey = 'sb_publishable_vEBQ5ObCGj5yotPFao4CXw_mqnQyVSf';
+        var client = window.supabase.createClient(supabaseUrl, supabaseKey);
+        async function loadMemories() {
+            var { data, error } = await client.from('memories').select('*').order('created_at', { ascending: false });
+            var grid = document.getElementById('memory-grid');
+            document.getElementById('loading-memories').style.display = 'none';
+            if (error) {
+                grid.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>';
+                return;
+            }
+            if (data.length === 0) {
+                grid.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No memories pinned yet.</p>';
+                return;
+            }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) {
+                var item = data[i];
+                htmlString += '<div class="polaroid">';
+                htmlString += '<img src="' + item.image_url + '" alt="' + item.title + '">';
+                htmlString += '<p class="polaroid-title">' + item.title + '</p>';
+                htmlString += '</div>';
+            }
+            grid.innerHTML = htmlString;
+        }
+        async function checkAuth() {
+            var { data } = await client.auth.getUser();
+            if (data.user) {
+                document.getElementById('upload-box').style.display = 'block';
+            }
+            loadMemories();
+        }
+        document.getElementById('upload-btn').addEventListener('click', async () => {
+            var title = document.getElementById('memory-title').value;
+            var fileInput = document.getElementById('memory-image');
+            var file = fileInput.files[0];
+            var msg = document.getElementById('upload-msg');
+            var btn = document.getElementById('upload-btn');
+            if (!title || !file) {
+                msg.style.color = '#D32F2F';
+                msg.innerText = 'Please provide a caption and choose an image.';
+                return;
+            }
+            btn.innerText = 'Uploading...';
+            msg.innerText = '';
+            var fileExt = file.name.split('.').pop();
+            var fileName = Date.now() + '.' + fileExt;
+            var { data: uploadData, error: uploadError } = await client.storage.from('photos').upload(fileName, file);
+            if (uploadError) {
+                msg.style.color = '#D32F2F';
+                msg.innerText = 'Upload failed: ' + uploadError.message;
+                btn.innerText = 'Pin to the Wall';
+                return;
+            }
+            var { data: urlData } = client.storage.from('photos').getPublicUrl(fileName);
+            var { error: dbError } = await client.from('memories').insert([{ title: title, image_url: urlData.publicUrl }]);
+            if (dbError) {
+                msg.style.color = '#D32F2F';
+                msg.innerText = 'Database error: ' + dbError.message;
+            } else {
+                msg.style.color = 'var(--accent-forest)';
+                msg.innerText = 'Memory pinned successfully!';
+                document.getElementById('memory-title').value = '';
+                fileInput.value = '';
+                loadMemories();
+            }
+            btn.innerText = 'Pin to the Wall';
+        });
+        checkAuth();
+    </script>
+</body>
+</html>
