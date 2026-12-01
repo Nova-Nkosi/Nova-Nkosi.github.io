@@ -8,7 +8,7 @@
     --accent-baby-blue: #A8C0FF;
     --accent-forest: #1E3A2F;
 
-    /* BURGUNDY - ACCENT ONLY, not a main colour */
+    /* BURGUNDY - ACCENT ONLY */
     --accent-burgundy: #6D213C;
     --accent-burgundy-dark: #4A1428;
 
@@ -40,7 +40,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Background Orbs - YOUR ORIGINAL 3 ONLY */
+/* Background Orbs */
 .bg-orbs {
     position: fixed;
     top: 0;
@@ -491,6 +491,12 @@ button[type="submit"]:hover, .login-box button:hover, .btn-primary:hover {
     background: var(--text-main);
     transform: translateY(-2px);
     box-shadow: var(--shadow-glow);
+}
+
+a.btn-primary {
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
 }
 
 /* Burgundy button - ONLY use when you want an accent button */
