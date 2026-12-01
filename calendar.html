@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Calendar &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .countdown-container {
+            text-align: center;
+            background: var(--surface-white);
+            border: 1px solid rgba(30, 58, 47, 0.15);
+            border-radius: 20px;
+            padding: 60px 24px;
+            margin: 40px auto 60px;
+            max-width: 800px;
+            box-shadow: var(--shadow-soft);
+        }
+        .countdown-title {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .countdown-name {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 32px;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: clamp(16px, 4vw, 48px);
+        }
+        .timer-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .timer-num {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Boy Gradient */
+        .grad-boy {
+            background-image: linear-gradient(135deg, #3F51B5, #A8C0FF);
+        }
+        /* Girl Gradient */
+        .grad-girl {
+            background-image: linear-gradient(135deg, #FF69B4, #FFD700);
+        }
+        .timer-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            margin-top: 12px;
+        }
+        .month { margin-top: 40px; }
+        .month h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(30, 58, 47, 0.1);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+        .bday { display: flex; align-items: center; gap: 16px; padding: 12px 0; font-size: 1.1rem; color: var(--text-main); }
+        .bday svg { width: 24px; height: 24px; color: var(--accent-forest); flex-shrink: 0; }
+        .bday .date { font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; color: var(--text-muted); min-width: 80px; letter-spacing: 0.05em; }
+        .bday .who { font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html" class="active">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">04 &mdash; The Calendar</p>
+        <h1>Birthdays</h1>
+        <p class="lead" style="margin: 16px auto 0;">The days we bring cake to the table.</p>
+    </header>
+    <main>
+        <section style="border-top: none;">
+            <div class="wrap">
+                <div class="countdown-container">
+                    <p class="countdown-title">Countdown to the next birthday</p>
+                    <p class="countdown-name" id="next-bday-name">Calculating...</p>
+                    <div class="timer" id="timer">
+                        <div class="timer-block"><span class="timer-num" id="days">00</span><span class="timer-label">Days</span></div>
+                        <div class="timer-block"><span class="timer-num" id="hours">00</span><span class="timer-label">Hours</span></div>
+                        <div class="timer-block"><span class="timer-num" id="mins">00</span><span class="timer-label">Mins</span></div>
+                        <div class="timer-block"><span class="timer-num" id="secs">00</span><span class="timer-label">Secs</span></div>
+                    </div>
+                </div>
+                <div class="month">
+                    <h3>January</h3>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">07 Jan</span><span class="who">Beetroot</span>
+                    </div>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">29 Jan</span><span class="who">Sbosh</span>
+                    </div>
+                </div>
+                <div class="month">
+                    <h3>March</h3>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">03 Mar</span><span class="who">Max</span>
+                    </div>
+                </div>
+                <div class="month">
+                    <h3>July</h3>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">18 Jul</span><span class="who">Buhle</span>
+                    </div>
+                </div>
+                <div class="month">
+                    <h3>September</h3>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">11 Sep</span><span class="who">Siphamandla</span>
+                    </div>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">14 Sep</span><span class="who">Dio</span>
+                    </div>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">16 Sep</span><span class="who">Kiki</span>
+                    </div>
+                </div>
+                <div class="month">
+                    <h3>November</h3>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">09 Nov</span><span class="who">Lebo</span>
+                    </div>
+                    <div class="bday">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg>
+                        <span class="date">11 Nov</span><span class="who">Nova</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p>Developed by Nova, 2026</p>
+        </div>
+    </footer>
+    <script src="assets/nav.js"></script>
+    <script>
+        var birthdays = [
+            { name: 'Beetroot', month: 0, day: 7, gender: 'girl' },
+            { name: 'Sbosh', month: 0, day: 29, gender: 'boy' },
+            { name: 'Max', month: 2, day: 3, gender: 'boy' },
+            { name: 'Buhle', month: 6, day: 18, gender: 'boy' },
+            { name: 'Siphamandla', month: 8, day: 11, gender: 'boy' },
+            { name: 'Dio', month: 8, day: 14, gender: 'boy' },
+            { name: 'Kiki', month: 8, day: 16, gender: 'girl' },
+            { name: 'Lebo', month: 10, day: 9, gender: 'boy' },
+            { name: 'Nova', month: 10, day: 11, gender: 'boy' }
+        ];
+        function updateCountdown() {
+            var now = new Date();
+            var currentYear = now.getFullYear();
+            var nextBday = null;
+            var closestDiff = Infinity;
+            var nextName = "";
+            var nextGender = "";
+            for (var i = 0; i < birthdays.length; i++) {
+                var b = birthdays[i];
+                var bdayDate = new Date(currentYear, b.month, b.day, 0, 0, 0);
+                if (bdayDate < now) {
+                    bdayDate = new Date(currentYear + 1, b.month, b.day, 0, 0, 0);
+                }
+                var diff = bdayDate - now;
+                if (diff < closestDiff) {
+                    closestDiff = diff;
+                    nextBday = bdayDate;
+                    nextName = b.name;
+                    nextGender = b.gender;
+                }
+            }
+            var days = Math.floor(closestDiff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((closestDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var mins = Math.floor((closestDiff % (1000 * 60 * 60)) / (1000 * 60));
+            var secs = Math.floor((closestDiff % (1000 * 60)) / 1000);
+            document.getElementById('next-bday-name').innerText = nextName + "'s Birthday";
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('mins').innerText = mins < 10 ? '0' + mins : mins;
+            document.getElementById('secs').innerText = secs < 10 ? '0' + secs : secs;
+            var timerNums = document.querySelectorAll('.timer-num');
+            for (var j = 0; j < timerNums.length; j++) {
+                if (nextGender === 'boy') {
+                    timerNums[j].classList.remove('grad-girl');
+                    timerNums[j].classList.add('grad-boy');
+                } else {
+                    timerNums[j].classList.remove('grad-boy');
+                    timerNums[j].classList.add('grad-girl');
+                }
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
