@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html" class="active">Contact Us</a>
+        <a href="login.html">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">06 &mdash; Find Us</p>
+        <h1>Contact Us</h1>
+        <p class="lead" style="margin: 16px auto 0;">The diner's always open. Drop us a note, or message us directly.</p>
+    </header>
+    <main>
+        <section style="border-top: none;">
+            <div class="wrap">
+                <div class="contact-grid" style="display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 48px;">
+                    <div class="whatsapp" style="background: var(--surface-white); border: 1px solid rgba(30, 58, 47, 0.15); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; justify-content: center; box-shadow: var(--shadow-soft);">
+                        <p class="kicker" style="color: var(--accent-forest);">The Chalkboard</p>
+                        <p style="font-size: 1.2rem; margin-bottom: 16px; color: var(--text-main);">Charlie's Burger Joint on WhatsApp, eMzansi</p>
+                        <a href="https://chat.whatsapp.com/EF4ZxhRUJwh12N1PX7oGYJ?s=cl&p=a&iam=2" target="_blank" rel="noopener" style="color: var(--accent-indigo); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent-indigo); padding-bottom: 4px; align-self: flex-start; transition: color 0.3s ease;">Message us directly &rarr;</a>
+                    </div>
+                    <form action="https://formspree.io/f/mnpdworp" method="POST">
+                        <h3>The order slip</h3>
+                        <p class="formnote">Your details stay between us.</p>
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. Nova">
+                        <label for="email">Email (optional)</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com">
+                        <label for="order">What's your usual order?</label>
+                        <input type="text" id="order" name="usual_order" placeholder="e.g. the Vent, extra cheese">
+                        <label for="message">What's on your mind?</label>
+                        <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+                        <button type="submit">Send it over</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+    <script src="assets/nav.js"></script>
+</body>
+</html>
