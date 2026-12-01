@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is Charlie's Burger Joint? &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .rules li::before {
+            content: counter(rule-counter);
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--bg-main);
+            border: 1px solid rgba(30, 58, 47, 0.15);
+            color: var(--text-main);
+        }
+        .rules li:nth-child(5n+1)::before {
+            background: var(--accent-burgundy);
+            border-color: var(--accent-burgundy-dark);
+            color: #FFF5F7;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html" class="active">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">01 &mdash; The House</p>
+        <h1>What is<br>Charlie's?</h1>
+    </header>
+    <main>
+        <section style="border-top: none;">
+            <div class="wrap">
+                <h2>A little diner with no menu prices</h2>
+                <p class="lead">Charlie's isn't a real restaurant. It's ten people who found each other, pulled up chairs, and made a table. Some nights we laugh until it hurts. Some nights we FIGHT and make up. Some nights we just vent. Every night, somehow, we learn something. This is our corner of the internet &mdash; text only, warm as a booth by the window.</p>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <p class="kicker">The Menu</p>
+                <h2>What's cooking</h2>
+                <p class="lead">Four things on the menu, always available.</p>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <h3>The Laugh</h3>
+                        <p class="sub">Starter &middot; Served loud</p>
+                        <p>Inside jokes, nonsense, the thing that made Sbosh spit out his drink.</p>
+                        <div class="dotted"></div>
+                        <p class="price">ON THE HOUSE</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>The FIGHT</h3>
+                        <p class="sub">House special &middot; Served hot</p>
+                        <p>We disagree. We go at it. Then Max steps in, and we order another round.</p>
+                        <div class="dotted"></div>
+                        <p class="price">COMES WITH A MEDIATOR</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>The Vent</h3>
+                        <p class="sub">Comfort food &middot; Bottomless</p>
+                        <p>Say it. We'll listen. Bans will nod quietly and somehow get it.</p>
+                        <div class="dotted"></div>
+                        <p class="price">ALWAYS IN STOCK</p>
+                    </div>
+                    <div class="menu-item">
+                        <h3>The Learn</h3>
+                        <p class="sub">Daily plate &middot; Most important</p>
+                        <p>Nova knows the answer. Buhle is between deadlines. We all walk out a little smarter.</p>
+                        <div class="dotted"></div>
+                        <p class="price">THE REASON WE'RE HERE</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <p class="kicker">House Rules</p>
+                <h2>The fine print</h2>
+                <ol class="rules" style="list-style: none; counter-reset: rule-counter; margin-top: 32px; max-width: 640px;">
+                    <li style="counter-increment: rule-counter; padding: 20px 0 20px 64px; position: relative; border-bottom: 1px solid rgba(30, 58, 47, 0.1);">
+                        <strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600; color: var(--text-main);">Laugh first.</strong>
+                        <span style="font-size: 1rem; color: var(--text-muted);">Nothing here is that serious. Start with the joke.</span>
+                    </li>
+                    <li style="counter-increment: rule-counter; padding: 20px 0 20px 64px; position: relative; border-bottom: 1px solid rgba(30, 58, 47, 0.1);">
+                        <strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600; color: var(--text-main);">Fight fair.</strong>
+                        <span style="font-size: 1rem; color: var(--text-muted);">We go at it, but we come back to the table. Max is watching.</span>
+                    </li>
+                    <li style="counter-increment: rule-counter; padding: 20px 0 20px 64px; position: relative; border-bottom: 1px solid rgba(30, 58, 47, 0.1);">
+                        <strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600; color: var(--text-main);">Vent freely.</strong>
+                        <span style="font-size: 1rem; color: var(--text-muted);">Say it out loud. Someone will get it.</span>
+                    </li>
+                    <li style="counter-increment: rule-counter; padding: 20px 0 20px 64px; position: relative; border-bottom: 1px solid rgba(30, 58, 47, 0.1);">
+                        <strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600; color: var(--text-main);">Learn always.</strong>
+                        <span style="font-size: 1rem; color: var(--text-muted);">We're here for the jokes, but we leave smarter.</span>
+                    </li>
+                    <li style="counter-increment: rule-counter; padding: 20px 0 20px 64px; position: relative; border-bottom: none;">
+                        <strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600; color: var(--text-main);">No deadbeats at the door.</strong>
+                        <span style="font-size: 1rem; color: var(--text-muted);">Buhle and Sbosh are the exception. They're family.</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p>Developed by Nova, 2026</p>
+        </div>
+    </footer>
+    <script src="assets/nav.js"></script>
+</body>
+</html>
