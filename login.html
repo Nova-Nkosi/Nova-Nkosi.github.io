@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty Club &middot; Charlie's</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .login-container {
+            max-width: 420px;
+            margin: 40px auto;
+            background: var(--surface-white);
+            border: 1px solid rgba(30, 58, 47, 0.15);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+        .login-container h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .error-msg {
+            display: none;
+            color: #D32F2F;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: var(--font-body);
+        }
+        .success-msg {
+            display: none;
+            color: var(--accent-forest);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: var(--font-body);
+            font-weight: bold;
+        }
+        .toggle-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+        }
+        .toggle-links a {
+            color: var(--accent-indigo);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.3s ease;
+        }
+        .toggle-links a:hover {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <header class="topbar">
+        <div class="wrap">
+            <a class="brand" href="index.html">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a href="index.html">Home</a>
+        <a href="what-is.html">What is Charlie's Burger Joint?</a>
+        <a href="members.html">Member List</a>
+        <a href="calendar.html">Group Calendar</a>
+        <a href="photos.html">Photo Booth</a>
+        <a href="facts.html">#DidYouKnow</a>
+        <a href="locations.html">Locations</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html" class="active">Loyalty Club</a>
+    </nav>
+    <header class="page-head">
+        <p class="kicker">Members Only</p>
+        <h1>The Loyalty Club</h1>
+        <p class="lead" style="margin: 16px auto 0;">Log in to access the private diary.</p>
+    </header>
+    <main>
+        <div class="wrap">
+            <div class="login-container">
+                <h3 id="form-title">Log In</h3>
+                <p id="error-msg" class="error-msg"></p>
+                <p id="success-msg" class="success-msg"></p>
+                <form onsubmit="event.preventDefault();">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <div id="confirm-email-field" style="display: none;">
+                        <label for="confirm-email">Confirm Email</label>
+                        <input type="email" id="confirm-email" placeholder="you@example.com">
+                    </div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <button type="button" id="action-btn" style="margin-top: 8px;">Enter</button>
+                </form>
+                <div class="toggle-links">
+                    <a id="toggle-link">Need an account? Sign up</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+    <script src="assets/nav.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        var supabaseUrl = 'https://yssyfxwvcdmqlulqsiem.supabase.co';
+        var supabaseKey = 'sb_publishable_vEBQ5ObCGj5yotPFao4CXw_mqnQyVSf';
+        var client = window.supabase.createClient(supabaseUrl, supabaseKey);
+        var isSignUp = false;
+        var btn = document.getElementById('action-btn');
+        var err = document.getElementById('error-msg');
+        var success = document.getElementById('success-msg');
+        var formTitle = document.getElementById('form-title');
+        var confirmEmailField = document.getElementById('confirm-email-field');
+        var toggleLink = document.getElementById('toggle-link');
+        toggleLink.addEventListener('click', function() {
+            isSignUp = !isSignUp;
+            err.style.display = 'none';
+            success.style.display = 'none';
+            if (isSignUp) {
+                formTitle.textContent = 'Create Account';
+                confirmEmailField.style.display = 'block';
+                btn.textContent = 'Sign Up';
+                toggleLink.textContent = 'Already have an account? Log in';
+            } else {
+                formTitle.textContent = 'Log In';
+                confirmEmailField.style.display = 'none';
+                btn.textContent = 'Enter';
+                toggleLink.textContent = 'Need an account? Sign up';
+            }
+        });
+        btn.addEventListener('click', async function() {
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var confirmEmail = document.getElementById('confirm-email').value;
+            err.style.display = 'none';
+            success.style.display = 'none';
+            if (!email || !password) {
+                err.textContent = 'Please fill in all fields.';
+                err.style.display = 'block';
+                return;
+            }
+            if (isSignUp && email !== confirmEmail) {
+                err.textContent = 'Emails do not match.';
+                err.style.display = 'block';
+                return;
+            }
+            btn.textContent = 'Checking...';
+            try {
+                if (isSignUp) {
+                    var { data, error } = await client.auth.signUp({
+                        email: email,
+                        password: password,
+                    });
+                    if (error) throw error;
+                    if (data.session) {
+                        window.location.href = 'confessions.html';
+                    } else {
+                        success.textContent = "Account created! You can now log in.";
+                        success.style.display = 'block';
+                        toggleLink.click();
+                        btn.textContent = 'Enter';
+                    }
+                } else {
+                    var { data, error } = await client.auth.signInWithPassword({
+                        email: email,
+                        password: password,
+                    });
+                    if (error) throw error;
+                    window.location.href = 'confessions.html';
+                }
+            } catch (error) {
+                err.textContent = error.message || "Connection failed.";
+                err.style.display = 'block';
+                btn.textContent = isSignUp ? 'Sign Up' : 'Enter';
+            }
+        });
+    </script>
+</body>
+</html>
