@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | MountainView Education</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div>
+        <div class="mono">MOUNTAINVIEW EDUCATION</div>
+        <h1>Admin Upload Portal</h1>
+      </div>
+      <a href="https://learn.mountainviewsa.co.za" class="btn btn-outline" target="_blank">View Learn Site ↗</a>
+    </header>
+
+    <section id="login-view" class="card">
+      <h2>Admin Sign In</h2>
+      <p class="muted">Sign in with an authorised MountainView admin account.</p>
+      <form id="admin-login-form">
+        <input id="admin-email" type="email" placeholder="Admin email" required />
+        <input id="admin-password" type="password" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary">Sign In</button>
+        <p id="login-msg" class="muted text-sm"></p>
+      </form>
+    </section>
+
+    <section id="upload-view" class="hidden">
+      <div class="card">
+        <div class="row-between">
+          <h2>Publish New Document</h2>
+          <button id="sign-out-btn" class="btn btn-outline btn-sm">Sign Out</button>
+        </div>
+
+        <form id="upload-form" class="form-grid">
+          <label>
+            <span>Module</span>
+            <select id="module-select" required></select>
+          </label>
+
+          <label>
+            <span>Document Type</span>
+            <select id="type-select" required>
+              <option value="guide">Study Guide</option>
+              <option value="paper">Question Paper</option>
+              <option value="notes">Notes</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Title</span>
+            <input id="doc-title" placeholder="e.g. Financial Accounting II — Exam Pack" required />
+          </label>
+
+          <label>
+            <span>Description</span>
+            <textarea id="doc-desc" rows="3" placeholder="Short description shown to students"></textarea>
+          </label>
+
+          <label>
+            <span>Page Count (optional)</span>
+            <input id="doc-pages" type="number" min="1" placeholder="e.g. 42" />
+          </label>
+
+          <label>
+            <span>PDF File</span>
+            <input id="doc-file" type="file" accept="application/pdf" required />
+          </label>
+
+          <button type="submit" class="btn btn-primary" id="publish-btn">Publish to Library</button>
+          <p id="upload-msg" class="muted text-sm"></p>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2>Recent Uploads</h2>
+        <div id="recent-list" class="recent-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
